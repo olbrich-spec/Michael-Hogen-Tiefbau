@@ -160,6 +160,14 @@
   .view{display:none}
   .view.on{display:block}
 
+  /* Scroll-Animationen: subtil, einmal pro Besuch */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-o{opacity:0;transition:opacity .9s ease}
+  .rv-o.in{opacity:1}
+  .rv-zoom{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+  .rv-zoom.in{transform:scale(1)}
+
   @media(max-width:900px){
     .cards,.gal{grid-template-columns:1fr 1fr}
     .split,.kgrid{grid-template-columns:1fr;gap:44px}
@@ -175,7 +183,7 @@
     footer .cols{grid-template-columns:1fr}
     nav ul{gap:14px}
   }
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}.rv,.rv-o{opacity:1!important;transform:none!important}.rv-zoom{transform:none!important}}
 </style>
 </head>
 <body>
@@ -559,6 +567,33 @@
   function setPos(v) { cmp.style.setProperty('--pos', v + '%'); }
   range.addEventListener('input', function () { setPos(range.value); });
   setPos(range.value);
+
+  /* Scroll-Animationen */
+  var revealEls = [];
+  function mark(list, cls, stagger) {
+    Array.prototype.forEach.call(document.querySelectorAll(list), function (el, i) {
+      if (el.parentElement && el.parentElement.closest('.kmap,.teamwrap')) return;
+      el.classList.add(cls);
+      if (stagger) el.style.transitionDelay = ((i % 4) * 0.12) + 's';
+      revealEls.push(el);
+    });
+  }
+  mark('.hero .eb,.hero h1,.hero p,.hero .row', 'rv', true);
+  mark('.phero .eb,.phero h1,.phero p', 'rv', true);
+  mark('section .eb,section h2,section p,section .checks li,section .khours,section .kmap,section .cmp,section .photo,section .teamwrap,.band h2,.band p,.band .row', 'rv', false);
+  mark('.card,.krow,.gal figure', 'rv-o', true);
+  var heroBg = document.querySelector('.hero .bg');
+  if (heroBg) { heroBg.classList.add('rv-zoom'); revealEls.push(heroBg); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
 })();
 </script>
 </body>
