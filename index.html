@@ -205,22 +205,89 @@
     nav a{display:block;padding:14px 2px;font-size:1.05rem}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}.rv,.rv-o{opacity:1!important;transform:none!important}.rv-zoom{transform:none!important}}
+
+  /* ---- Layout: schwebende Pill-Navigation, Vollbild-Hero, Warum-Liste ---- */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:none;padding-top:18px}
+  .pill{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 8px 8px 26px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;transition:background .4s ease,color .4s ease,border-color .4s ease}
+  body:not(.is-home) .pill{background:rgba(255,255,255,.94);border-color:#dfe6dc;color:var(--text);box-shadow:0 8px 28px rgba(31,61,37,.08)}
+  .pill nav ul{display:flex;gap:30px;margin:0;padding:0;list-style:none;align-items:center}
+  .pill nav a,.pill nav a:hover,.pill nav a.on{color:inherit;opacity:.92;font-size:.95rem;transition:opacity .2s}
+  .pill nav a:hover{opacity:1}
+  .pill nav a.on{font-weight:600;opacity:1}
+  .pill-cta{display:inline-block;padding:11px 22px;border-radius:999px;background:#fff;color:var(--gd);text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+  .pill-cta:hover{background:var(--gh);color:var(--gd)}
+  body:not(.is-home) .pill-cta{background:var(--gd);color:#fff}
+  body:not(.is-home) .pill-cta:hover{background:var(--g);color:#fff}
+  .burger span{background:#fff}
+  body:not(.is-home) .burger span{background:var(--gd)}
+
+  .hero{height:100vh;min-height:640px;color:#fff;background:var(--gd)}
+  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;z-index:0}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(31,61,37,.9) 0%,rgba(31,61,37,.55) 42%,rgba(31,61,37,.06) 100%)}
+  .hero-inner{position:relative;z-index:2;height:100%;display:flex;align-items:center;padding:120px 0 80px}
+  .hero-inner > .c{width:100%}
+  .hero-stack{max-width:640px}
+  .hero-stack > * + *{margin-top:26px}
+  .hero-stack h1{color:#fff;font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:1.04;letter-spacing:-.025em;margin:0}
+  .hero-stack p{color:#eef3ea;font-size:1.15rem;line-height:1.6;max-width:520px;margin:0;text-wrap:balance}
+  .hero .eb-pill{margin:0;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.06);color:#9fd39a}
+  .hero .row{margin:0;gap:14px}
+  .hero .btn{padding:17px 34px;font-size:1.02rem}
+  .hero-widget{position:absolute;right:max(22px,5vw);bottom:12vh;z-index:3;width:330px;background:#fff;color:var(--text);border-radius:16px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+  .hw-top{display:flex;align-items:center;gap:14px}
+  .hw-top img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:0 0 54px}
+  .hw-top strong{display:block;color:var(--gd);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:1rem;line-height:1.2}
+  .hw-top span{font-size:.82rem;color:var(--grau)}
+  .hw-main{margin-top:16px;padding-top:16px;border-top:1px solid #e6ece2;color:var(--gd);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:1.08rem;line-height:1.35}
+
+  .eb-pill{display:inline-block;border:1px solid #cfd9cb;border-radius:999px;padding:7px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--g);font-weight:600;margin-bottom:22px}
+
+  .why{background:#fff}
+  .why .split{align-items:center}
+  .why-list{list-style:none;margin:0;padding:0;border-top:1px solid #e3e9df}
+  .why-list li{display:flex;align-items:center;gap:18px;padding:24px 4px;border-bottom:1px solid #e3e9df}
+  .why-list li > div{flex:1}
+  .why-list strong{display:block;color:var(--gd);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:1.08rem;margin-bottom:4px}
+  .why-list li > div > span{color:var(--grau);font-size:.95rem}
+  .wic{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--gl);display:grid;place-items:center}
+  .wic svg{width:24px;height:24px;stroke:var(--g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .why-list .arr{flex:0 0 22px;width:22px;height:22px;stroke:var(--gd);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  @media(max-width:900px){
+    .hero-inner{flex-direction:column;justify-content:center}
+    .hero-widget{position:relative;right:auto;bottom:auto;width:100%;margin-top:36px}
+    .hero .bg{object-position:72% 50%}
+  }
+  @media(max-width:760px){
+    .pill{padding:6px 6px 6px 18px;flex-wrap:wrap}
+    .pill nav{display:none;width:100%;order:3}
+    .pill nav.open{display:block}
+    .pill nav ul{flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 10px;width:100%}
+    .pill nav li{width:100%;padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}
+    body:not(.is-home) .pill nav li{border-color:#e6ece2}
+    .pill nav a{font-size:1.05rem}
+    .pill-cta{padding:9px 16px;font-size:.86rem}
+    .burger{display:flex}
+    .hero{min-height:600px}
+  }
 </style>
 </head>
-<body>
+<body class="is-home">
 
 <header>
-  <div class="c nav">
-    <a class="brand" data-go="start" href="#start"><strong>Michael Hogen</strong><span>Handwerksbetrieb für Außenanlagen</span></a>
-    <nav id="mnav" aria-label="Hauptnavigation">
-      <ul>
-        <li><a data-go="ueber-uns" href="#ueber-uns">Über mich</a></li>
-        <li><a data-go="start" data-scroll="leistungen" href="#start">Leistungen</a></li>
-        <li><a data-go="referenzen" href="#referenzen">Referenzen</a></li>
-        <li><a data-go="kontakt" href="#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+  <div class="c">
+    <div class="pill">
+      <nav id="mnav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a data-go="ueber-uns" href="#ueber-uns">Über mich</a></li>
+          <li><a data-go="start" data-scroll="leistungen" href="#start">Leistungen</a></li>
+          <li><a data-go="referenzen" href="#referenzen">Referenzen</a></li>
+          <li><a data-go="kontakt" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a class="pill-cta" href="tel:+491702425201">Anrufen</a>
+      <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -229,16 +296,22 @@
 <!-- START -->
 <div class="view" id="v-start">
   <div class="hero">
-    <div class="hero-top"><div class="c">
-      <span class="eb">Schweich und Umgebung</span>
-      <h1>Ihre Außenanlage solide<br>geplant und sauber umgesetzt.</h1>
-      <p>Tiefbau, Pflaster- und Mauerbau sowie Garten- und Außenanlagen aus einer Hand.</p>
-      <div class="row">
-        <a class="btn btn-l" data-go="kontakt" href="#kontakt">Jetzt kontaktieren</a>
-        <a class="btn btn-o" href="tel:+491702425201">Direkt anrufen</a>
-      </div>
-    </div></div>
-    <div class="hero-img"><img class="bg" src="images/hero.jpg" alt="Kipper der Firma Hogen auf einer Baustelle"></div>
+    <img class="bg" src="images/hero.jpg" alt="Kipper der Firma Hogen auf einer Baustelle">
+    <div class="hero-inner">
+      <div class="c"><div class="hero-stack">
+        <span class="eb-pill">Schweich und Umgebung</span>
+        <h1>Ihre Außenanlage solide<br>geplant und sauber umgesetzt.</h1>
+        <p>Tiefbau, Pflaster- und Mauerbau sowie Garten- und Außenanlagen aus einer Hand.</p>
+        <div class="row">
+          <a class="btn btn-l" data-go="kontakt" href="#kontakt">Jetzt kontaktieren</a>
+          <a class="btn btn-o" href="tel:+491702425201">Direkt anrufen</a>
+        </div>
+      </div></div>
+      <aside class="hero-widget">
+        <div class="hw-top"><img src="images/team.jpg" alt="Michael Hogen"><div><strong>Michael Hogen</strong><span>Mo–Sa, 08:00–19:00 Uhr</span></div></div>
+        <div class="hw-main">Tiefbau, Pflaster, Mauern und Terrassen aus einer Hand in Schweich.</div>
+      </aside>
+    </div>
   </div>
 
   <section id="leistungen">
@@ -268,22 +341,19 @@
     </div>
   </section>
 
-  <section class="hl">
+  <section class="why">
     <div class="c split">
       <div>
-      <span class="eb">Warum Michael Hogen</span>
-      <h2>Massive Stützmauern, die dauerhaft halten</h2>
-      <p>Bei Hanglagen und Böschungen zählt die Ausführung im Verborgenen. Kundenrückmeldungen heben vor allem die solide Verarbeitung bei massiven Stützmauern hervor.</p>
-      <ul class="checks">
-        <li>Saubere Ausführung von der Fundamentierung bis zur Oberfläche</li>
-        <li>Abdichtung und Entwässerung werden gleich mitgedacht</li>
-        <li>Kurze Wege und direkte Absprache mit dem Betrieb</li>
+        <span class="eb-pill">Warum Michael Hogen</span>
+        <h2>Massive Stützmauern, die dauerhaft halten</h2>
+        <p>Bei Hanglagen und Böschungen zählt die Ausführung im Verborgenen. Kundenrückmeldungen heben vor allem die solide Verarbeitung bei massiven Stützmauern hervor.</p>
+        <div class="row"><a class="btn" data-go="ueber-uns" href="#ueber-uns">Mehr erfahren</a></div>
+      </div>
+      <ul class="why-list">
+        <li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><strong>Saubere Ausführung</strong><span>Von der Fundamentierung bis zur Oberfläche.</span></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></li>
+        <li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3z"/></svg></span><div><strong>Abdichtung und Entwässerung</strong><span>Werden gleich mitgedacht, gerade bei Hanglagen.</span></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></li>
+        <li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><strong>Kurze Wege</strong><span>Direkte Absprache mit dem Betrieb, ohne Umwege.</span></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></li>
       </ul>
-      </div>
-      <div>
-        <div class="teamwrap"><img class="photo" src="images/team.jpg" style="aspect-ratio:4/3;object-position:50% 30%" alt="Michael Hogen mit Hammer vor einem Hogen-Fahrzeug"></div>
-        <div class="row"><a class="btn btn-l" data-go="ueber-uns" href="#ueber-uns">Mehr erfahren</a></div>
-      </div>
     </div>
   </section>
 
@@ -529,6 +599,7 @@
 
   function show(name, scrollTo) {
     if (!views[name]) name = 'start';
+    document.body.classList.toggle('is-home', name === 'start');
     Object.keys(views).forEach(function (k) {
       document.getElementById(views[k]).classList.toggle('on', k === name);
     });
@@ -625,10 +696,10 @@
       revealEls.push(el);
     });
   }
-  mark('.hero .eb,.hero h1,.hero p,.hero .row', 'rv', true);
+  mark('.hero .eb-pill,.hero h1,.hero p,.hero .row,.hero-widget', 'rv', true);
   mark('.phero .eb,.phero h1,.phero p', 'rv', true);
   mark('section .eb,section h2,section p,section .checks li,section .khours,section .kmap,section .cmp,section .photo,section .teamwrap,.band h2,.band p,.band .row', 'rv', false);
-  mark('.card,.krow,.gal figure', 'rv-o', true);
+  mark('.card,.krow,.gal figure,.why-list li', 'rv-o', true);
   var heroBg = document.querySelector('.hero .bg');
   if (heroBg) { heroBg.classList.add('rv-zoom'); revealEls.push(heroBg); }
   if ('IntersectionObserver' in window) {
