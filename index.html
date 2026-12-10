@@ -90,12 +90,12 @@
   .hero h1{color:#fff;font-size:clamp(2.6rem,5.4vw,4.75rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 var(--sp-24)}
   .hero p{color:rgba(255,255,255,.84);font-size:1.15rem;line-height:1.6;max-width:30rem;margin:0}
   .hero .row{margin-top:var(--sp-40)}
-  .hero-widget{background:#fff;color:var(--text);border-radius:var(--r);padding:var(--sp-24);box-shadow:0 20px 50px rgba(0,0,0,.22)}
+  .hero-widget{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.5);color:var(--text);border-radius:var(--r);padding:var(--sp-24);box-shadow:0 20px 50px rgba(0,0,0,.18)}
   .hw-top{display:flex;align-items:center;gap:var(--sp-16)}
   .hw-top img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:0 0 48px}
   .hw-top strong{display:block;color:var(--gd);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1rem;line-height:1.3}
   .hw-top span{display:block;font-size:.85rem;line-height:1.4;color:var(--grau)}
-  .hw-main{margin-top:var(--sp-16);padding-top:var(--sp-16);border-top:1px solid var(--line);color:var(--gd);font-size:.95rem;line-height:1.5}
+  .hw-main{margin-top:var(--sp-16);padding-top:var(--sp-16);border-top:1px solid rgba(31,61,37,.14);color:var(--gd);font-size:.95rem;line-height:1.5}
 
   /* Unterseiten-Kopf */
   .phero{background:var(--gl);color:var(--gd);padding:var(--head) 0 var(--sp-96)}
@@ -246,7 +246,11 @@
     .hero h1{font-size:clamp(2.3rem,10vw,2.9rem)}
     .hero p{font-size:1.05rem}
     .hero .row .btn{flex:1 1 auto}
-    .hero-widget{max-width:none;padding:var(--sp-16)}
+    .hero-widget{justify-self:start;max-width:none;padding:var(--sp-8) var(--sp-24) var(--sp-8) var(--sp-8);border-radius:999px}
+    .hw-top{gap:var(--sp-16)}
+    .hw-top img{width:40px;height:40px;flex-basis:40px}
+    .hw-top strong{font-size:.92rem}
+    .hw-top span{font-size:.78rem}
     .hw-main{display:none}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}.rv,.rv-o{opacity:1!important;transform:none!important}.rv-zoom{transform:none!important}}
