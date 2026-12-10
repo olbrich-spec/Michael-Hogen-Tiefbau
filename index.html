@@ -287,6 +287,21 @@
   .hw-top span{color:#d6e6d0}
   .hw-main{color:#fff;border-top-color:rgba(255,255,255,.2)}
   @media(max-width:600px){section{padding:88px 0}}
+
+  /* ---- Startseiten-Link in der Navigation, grüner Why-Bereich ---- */
+  .pill-home{color:inherit;text-decoration:none;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap}
+  .why{background:var(--gd);color:#fff}
+  .why h2{color:#fff}
+  .why p{color:#e6ebdf}
+  .why .eb-pill{color:#9fd39a;border-color:rgba(255,255,255,.35)}
+  .why-list{border-top-color:rgba(255,255,255,.18)}
+  .why-list li{border-bottom-color:rgba(255,255,255,.18)}
+  .why-list strong{color:#fff}
+  .why-list li > div > span{color:#cdd9c8}
+  .wic{background:rgba(255,255,255,.1)}
+  .wic svg{stroke:#9fd39a}
+  .why-list .arr{stroke:#9fd39a}
+  @media(max-width:760px){.pill-home{font-size:.98rem}}
 </style>
 </head>
 <body class="is-home">
@@ -294,6 +309,7 @@
 <header>
   <div class="c">
     <div class="pill">
+      <a class="pill-home" data-go="start" href="#start">Michael Hogen</a>
       <nav id="mnav" aria-label="Hauptnavigation">
         <ul>
           <li><a data-go="ueber-uns" href="#ueber-uns">Über mich</a></li>
@@ -364,7 +380,7 @@
         <span class="eb-pill">Warum Michael Hogen</span>
         <h2>Massive Stützmauern, die dauerhaft halten</h2>
         <p>Bei Hanglagen und Böschungen zählt die Ausführung im Verborgenen. Kundenrückmeldungen heben vor allem die solide Verarbeitung bei massiven Stützmauern hervor.</p>
-        <div class="row"><a class="btn" data-go="ueber-uns" href="#ueber-uns">Mehr erfahren</a></div>
+        <div class="row"><a class="btn btn-l" data-go="ueber-uns" href="#ueber-uns">Mehr erfahren</a></div>
       </div>
       <ul class="why-list">
         <li><span class="wic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><strong>Saubere Ausführung</strong><span>Von der Fundamentierung bis zur Oberfläche.</span></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></li>
