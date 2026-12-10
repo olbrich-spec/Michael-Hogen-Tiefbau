@@ -302,6 +302,14 @@
   .wic svg{stroke:#9fd39a}
   .why-list .arr{stroke:#9fd39a}
   @media(max-width:760px){.pill-home{font-size:.98rem}}
+
+  /* ---- Hero: Buttons und Widget auf einer Linie, dunkleres Bild, ohne Rahmen ---- */
+  .hero::before{background:linear-gradient(90deg,rgba(8,12,9,.9) 0%,rgba(8,12,9,.6) 45%,rgba(8,12,9,.15) 100%)}
+  .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:56px;max-width:1100px}
+  .hero-foot .row{margin:0}
+  .hero-widget{position:static;right:auto;bottom:auto;width:340px;flex:0 0 340px;border:0}
+  .hw-main{border-top:0;margin-top:14px;padding-top:0}
+  @media(max-width:900px){.hero-foot{flex-direction:column;align-items:stretch;gap:32px}.hero-widget{width:100%;flex:none}}
 </style>
 </head>
 <body class="is-home">
@@ -333,17 +341,19 @@
     <div class="hero-inner">
       <div class="c"><div class="hero-stack">
         <span class="eb-pill">Schweich und Umgebung</span>
-        <h1>Ihre Außenanlage solide<br>geplant und sauber umgesetzt.</h1>
+        <h1>Ihre Außenanlage<br>solide geplant und<br>sauber umgesetzt.</h1>
         <p>Tiefbau, Pflaster- und Mauerbau sowie Garten- und Außenanlagen aus einer Hand.</p>
+      </div>
+      <div class="hero-foot">
         <div class="row">
           <a class="btn btn-l" data-go="kontakt" href="#kontakt">Jetzt kontaktieren</a>
           <a class="btn btn-o" href="tel:+491702425201">Direkt anrufen</a>
         </div>
+        <aside class="hero-widget">
+          <div class="hw-top"><img src="images/team.jpg" alt="Michael Hogen"><div><strong>Michael Hogen</strong><span>Mo–Sa, 08:00–19:00 Uhr</span></div></div>
+          <div class="hw-main">Tiefbau, Pflaster, Mauern und Terrassen aus einer Hand in Schweich.</div>
+        </aside>
       </div></div>
-      <aside class="hero-widget">
-        <div class="hw-top"><img src="images/team.jpg" alt="Michael Hogen"><div><strong>Michael Hogen</strong><span>Mo–Sa, 08:00–19:00 Uhr</span></div></div>
-        <div class="hw-main">Tiefbau, Pflaster, Mauern und Terrassen aus einer Hand in Schweich.</div>
-      </aside>
     </div>
   </div>
 
